@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBars } from '@fortawesome/free-solid-svg-icons'
 import { tv } from 'tailwind-variants'
 import { menuList } from 'setting-value'
+import { Link } from 'gatsby'
 
 const Header: React.FC = () => {
   const [isOpen, setOpen] = useState(false)
@@ -27,12 +28,23 @@ const Header: React.FC = () => {
         className={mobileMenuVatriant({
           isOpen,
         })}
-      ></section>
+      >
+        <ul>
+          {menuList.map((menu) => (
+            <li>
+              <Link to={menu.url}>{menu.label}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* pc menu */}
       <section>
         <ul>
           {menuList.map((menu) => (
-            <li>{menu.label}</li>
+            <li>
+              <Link to={menu.url}>{menu.label}</Link>
+            </li>
           ))}
         </ul>
       </section>

@@ -1,9 +1,12 @@
 import type { GatsbyConfig } from "gatsby";
 
+const path = require('path')
+
 const config: GatsbyConfig = {
   siteMetadata: {
-    title: `kyosuke-shimmen`,
-    siteUrl: `https://www.yourdomain.tld`
+    title: `Kyosuke Shimmen`,
+    siteUrl: `https://www.kshimmen.tokyo`,
+    description: `This is My Home Page`
   },
   // More easily incorporate content into your pages through automatic TypeScript type generation and better GraphQL IntelliSense.
   // If you use VSCode you can also use the GraphQL plugin
@@ -26,7 +29,14 @@ const config: GatsbyConfig = {
       "path": "./src/images/"
     },
     __key: "images"
-  }]
+  },
+  {
+    resolve: 'gatsby-plugin-root-import',
+    options: {
+      resolveModules: [path.join(__dirname, "src")]
+    }
+  }
+  ]
 };
 
 export default config;
