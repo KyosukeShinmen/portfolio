@@ -6,6 +6,14 @@ export const menuList = [
   },
   {
     url: "/about",
-    label: "ABOUT"
+    label: "About Us"
+  },
+  {
+    url: "/service",
+    label: "Our Service"
+  },
+  {
+    url: "/blog",
+    label: "Blog"
   },
 ]

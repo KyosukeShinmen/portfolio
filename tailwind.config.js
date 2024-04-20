@@ -9,7 +9,52 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: 'rgb(14, 165, 233)'
+          DEFAULT: '#38bdf8'
+        },
+        secondary: {
+          DEFAULT: '#F0F9FE'
+        }
+      },
+      animation: {
+        "slide-left": "slide-left 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both",
+        "slide-out-right": "slide-out-right 0.5s cubic-bezier(0.550, 0.085, 0.680, 0.530) both",
+        "fade-in": "fade-in 1s cubic-bezier(0.390, 0.575, 0.565, 1.000) both",
+        "fade-out": "fade-out 0.5s ease both"
+      },
+      keyframes: {
+          "slide-left": {
+              "0%": {
+                  transform: "translateX(100px)"
+              },
+              to: {
+                  transform: "translateX(0)"
+              }
+          },
+          "slide-out-right": {
+            "0%": {
+                transform: "translateX(0)",
+                opacity: "1"
+            },
+            to: {
+                transform: "translateX(1000px)",
+                opacity: "0"
+            }
+          },
+          "fade-in": {
+            "0%": {
+                opacity: "0"
+            },
+            to: {
+                opacity: "1"
+            }
+          },
+          "fade-out": {
+            "0%": {
+                opacity: "1"
+            },
+            to: {
+                opacity: "0"
+            },
         }
       }
     },
