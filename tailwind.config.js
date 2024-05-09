@@ -13,7 +13,15 @@ module.exports = {
         },
         secondary: {
           DEFAULT: '#F0F9FE'
-        }
+        },
+        background: {
+          DEFAULT: '#FFFFFF',
+          dark: '#1F2222',
+          light: '#F6F6F2'
+        },
+        border: {
+          DEFAULT: '#BFC6C6',
+        },
       },
       animation: {
         "slide-left": "slide-left 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both",

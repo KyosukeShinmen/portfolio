@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react'
-import Header from 'components/common/heder'
+import Header from 'components/common/header'
 
 interface Props {
   children: ReactNode
@@ -10,7 +10,7 @@ const Layout: React.FC<Props> = ({ children }) => {
   return (
     <>
       <Header />
-      <article>{children}</article>
+      <article className='font-sans'>{children}</article>
     </>
   )
 }

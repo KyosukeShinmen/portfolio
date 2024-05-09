@@ -56,15 +56,16 @@ const SEO: React.FC<Props> = ({
 
   return (
     <>
-      <link rel='icon' href='/favicon.ico' />
+      <title>{description ?? defaultValue.title}</title>
       <meta name='description' content={description ?? defaultValue.title} />
+      <meta name='og:title' content={`${title} | ${defaultValue.title}`} />
+      <link rel='icon' href='/favicon.ico' />
       <meta
         property='og:image'
         content={`https://og-image.vercel.app/${encodeURI(
           title ?? defaultValue.title
         )}.png?theme=light&md=0&fontSize=75px&images=https%3A%2F%2Fassets.zeit.co%2Fimage%2Fupload%2Ffront%2Fassets%2Fdesign%2Fnextjs-black-logo.svg`}
       />
-      <meta name='og:title' content={`${title} | ${defaultValue}`} />
       {structuredData !== undefined && (
         <script type='application/ld+json'>
           {JSON.stringify(structuredData)}
