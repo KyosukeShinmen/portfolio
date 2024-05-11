@@ -3,6 +3,8 @@ import React, { CSSProperties } from 'react'
 interface Props {
   style?: CSSProperties
   color?: string
+  width: string
+  height: string
 }
 
 const IconSaveMoney: React.FC<Props> = (props) => (
@@ -13,9 +15,9 @@ const IconSaveMoney: React.FC<Props> = (props) => (
     strokeLinejoin='round'
     strokeWidth={2}
     viewBox='0 0 24 24'
-    height='1em'
-    width='1em'
-    {...props}
+    width={props.width}
+    height={props.height}
+    style={props.style}
   >
     <path stroke='none' d='M0 0h24v24H0z' />
     <path d='M15 11v.01M5.173 8.378a3 3 0 114.656-1.377' />

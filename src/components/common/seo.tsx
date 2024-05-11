@@ -56,8 +56,11 @@ const SEO: React.FC<Props> = ({
 
   return (
     <>
-      <title>{description ?? defaultValue.title}</title>
-      <meta name='description' content={description ?? defaultValue.title} />
+      <title>{title ?? defaultValue.title}</title>
+      <meta
+        name='description'
+        content={description ?? defaultValue.description}
+      />
       <meta name='og:title' content={`${title} | ${defaultValue.title}`} />
       <link rel='icon' href='/favicon.ico' />
       <meta
