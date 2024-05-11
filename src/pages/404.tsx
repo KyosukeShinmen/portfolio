@@ -1,10 +1,19 @@
-import * as React from "react"
-import { Link, HeadFC, PageProps } from "gatsby"
+import * as React from 'react'
+import { Link, HeadFC, PageProps } from 'gatsby'
+import SEO from 'components/common/seo'
+import Button from 'components/form/button'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faHouse } from '@fortawesome/free-solid-svg-icons'
+
+const breadcrumbs = [
+  { label: 'Home', url: '/' },
+  { label: 'Not Found', url: '/404/' },
+]
 
 const pageStyles = {
-  color: "#232129",
-  padding: "96px",
-  fontFamily: "-apple-system, Roboto, sans-serif, serif",
+  color: '#232129',
+  padding: '96px',
+  fontFamily: '-apple-system, Roboto, sans-serif, serif',
 }
 const headingStyles = {
   marginTop: 0,
@@ -16,10 +25,10 @@ const paragraphStyles = {
   marginBottom: 48,
 }
 const codeStyles = {
-  color: "#8A6534",
+  color: '#8A6534',
   padding: 4,
-  backgroundColor: "#FFF4DB",
-  fontSize: "1.25rem",
+  backgroundColor: '#FFF4DB',
+  fontSize: '1.25rem',
   borderRadius: 4,
 }
 
@@ -28,17 +37,15 @@ const NotFoundPage: React.FC<PageProps> = () => {
     <main style={pageStyles}>
       <h1 style={headingStyles}>Page not found</h1>
       <p style={paragraphStyles}>
-        Sorry 😔, we couldn’t find what you were looking for.
+        申し訳ありません。お探しのページが見つかりませんでした。
         <br />
-        {process.env.NODE_ENV === "development" ? (
-          <>
-            <br />
-            Try creating a page in <code style={codeStyles}>src/pages/</code>.
-            <br />
-          </>
-        ) : null}
         <br />
-        <Link to="/">Go home</Link>.
+        <Button visual='alert' size='large'>
+          <Link to='/'>
+            <FontAwesomeIcon icon={faHouse} />
+            <span className='ml-2'>TOPページへ戻る</span>
+          </Link>
+        </Button>
       </p>
     </main>
   )
@@ -46,4 +53,13 @@ const NotFoundPage: React.FC<PageProps> = () => {
 
 export default NotFoundPage
 
-export const Head: HeadFC = () => <title>Not found</title>
+export const Head: HeadFC = () => {
+  return (
+    <SEO
+      title='404 Not Found'
+      description='お探しのページが見つかりませんでした。'
+      breadcrumbs={breadcrumbs}
+      structuredData={[]}
+    />
+  )
+}
