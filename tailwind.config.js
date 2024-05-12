@@ -20,7 +20,8 @@ module.exports = {
           light: '#F6F6F2'
         },
         border: {
-          DEFAULT: '#BFC6C6',
+          DEFAULT: '#e5e7eb',
+          dark: '#3f4344',
         },
       },
       animation: {

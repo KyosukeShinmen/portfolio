@@ -1,0 +1,108 @@
+import Content from 'components/common/content'
+import KeyVisual from 'components/common/keyVisual'
+import SEO from 'components/common/seo'
+import Button from 'components/form/button'
+import Layout from 'components/layout'
+import { HeadFC, Link, PageProps } from 'gatsby'
+import { StaticImage } from 'gatsby-plugin-image'
+import * as React from 'react'
+
+const breadcrumbs = [
+  { label: 'Home', url: '/' },
+  { label: 'About us', url: '/about/' },
+]
+const AboutPage: React.FC<PageProps> = () => {
+  return (
+    <Layout breadcrumbs={breadcrumbs}>
+      <main className='text-gray-600 text-opacity-85'>
+        {/* key visual */}
+        <section>
+          <KeyVisual title='会社概要' subtitle='About us'>
+            <StaticImage
+              className='absolute top-50 left-50 max-h-full opacity-100'
+              src='../images/company.jpg'
+              alt='key visual'
+            />
+          </KeyVisual>
+        </section>
+
+        {/* message */}
+        <section>
+          <Content>
+            <div className='grid grid-cols-2 gap-x-6 md:grid-cols-4 lg:grid-cols-12 lg:gap-x-12'>
+              <div className='col-span-2 md:col-span-4 lg:col-span-7'>
+                <div className='grid grid-flow-row gap-y-8'>
+                  <div className='grid grid-flow-row gap-y-5'>
+                    <div className='grid grid-flow-row gap-y-2'>
+                      <p className='text-sm font-serif'>Our thoughts</p>
+                      <h2 className='text-2xl font-bold'>私たちの思い</h2>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Content>
+
+          <Content>
+            <div className='col-span-2 pt-10 md:col-span-4 lg:col-span-4 lg:border-t lg:border-color-border lg:pt-12'>
+              <div className='grid grid-flow-row gap-y-2'>
+                <h2 className='text-3xl font-bold'>Modernizing</h2>
+              </div>
+            </div>
+
+            <div className='col-span-2 md:col-span-4 lg:col-span-8 lg:border-t lg:border-color-border lg:pt-12'>
+              <div className='grid gap-y-3'>
+                <p className='max-w-3xl'>
+                  Dimitri Dadiomov, Matt Marcus, and Sam Aarons met at Kiavi,
+                  formerly LendingHome, where they were responsible for building
+                  and scaling Kiavi's payment operations platform. There, they
+                  recognized the massive need for modern, scalable payments
+                  infrastructure. This offering would serve thousands of
+                  companies whose dated payment systems limited their ability to
+                  support and connect with users, clients, and employees.
+                </p>
+              </div>
+            </div>
+          </Content>
+
+          <Content bottomPadding>
+            <div className='col-span-2 pt-10 md:col-span-4 lg:col-span-4 lg:border-t lg:border-color-border lg:pt-12'>
+              <div className='grid grid-flow-row gap-y-2'>
+                <h2 className='text-3xl font-bold'>Modernizing</h2>
+              </div>
+            </div>
+
+            <div className='col-span-2 md:col-span-4 lg:col-span-8 lg:border-t lg:border-color-border lg:pt-12'>
+              <div className='grid gap-y-3 text-color-default-text text-post-paragraph'>
+                <p className='max-w-3xl'>
+                  Dimitri Dadiomov, Matt Marcus, and Sam Aarons met at Kiavi,
+                  formerly LendingHome, where they were responsible for building
+                  and scaling Kiavi's payment operations platform. There, they
+                  recognized the massive need for modern, scalable payments
+                  infrastructure. This offering would serve thousands of
+                  companies whose dated payment systems limited their ability to
+                  support and connect with users, clients, and employees.
+                </p>
+              </div>
+            </div>
+          </Content>
+        </section>
+
+        {/* company details */}
+      </main>
+    </Layout>
+  )
+}
+
+export default AboutPage
+
+export const Head: HeadFC = () => {
+  return (
+    <SEO
+      title='About us'
+      description='このページは、会社概要です。'
+      breadcrumbs={breadcrumbs}
+      structuredData={[]}
+    />
+  )
+}
