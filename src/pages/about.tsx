@@ -12,6 +12,16 @@ const breadcrumbs = [
   { label: 'About us', url: '/about/' },
 ]
 const AboutPage: React.FC<PageProps> = () => {
+  const companyDetailList = [
+    { key: '商号', value: 'Test株式会社' },
+    { key: '創業', value: '1192年11月12日' },
+    { key: '設立', value: '1582年5月12日' },
+    { key: '資本金', value: '20兆円' },
+    { key: '本社所在地', value: '〒112-0004 東京都文京区後楽１丁目３−６１' },
+    { key: '代表者', value: 'Michael J. Fox' },
+    { key: '従業員数', value: '1550名' },
+  ]
+
   return (
     <Layout breadcrumbs={breadcrumbs}>
       <main className='text-gray-600 text-opacity-85'>
@@ -34,8 +44,10 @@ const AboutPage: React.FC<PageProps> = () => {
                 <div className='grid grid-flow-row gap-y-8'>
                   <div className='grid grid-flow-row gap-y-5'>
                     <div className='grid grid-flow-row gap-y-2'>
-                      <p className='text-sm font-serif'>Our thoughts</p>
-                      <h2 className='text-2xl font-bold'>私たちの思い</h2>
+                      <p className='text-sm font-serif uppercase'>
+                        Our thoughts
+                      </p>
+                      <h2 className='text-3xl font-bold'>私たちの思い</h2>
                     </div>
                   </div>
                 </div>
@@ -89,6 +101,41 @@ const AboutPage: React.FC<PageProps> = () => {
         </section>
 
         {/* company details */}
+        <section>
+          <Content>
+            <div className='grid grid-cols-2 gap-x-6 md:grid-cols-4 lg:grid-cols-12 lg:gap-x-12'>
+              <div className='col-span-2 md:col-span-4 lg:col-span-7'>
+                <div className='grid grid-flow-row gap-y-8'>
+                  <div className='grid grid-flow-row gap-y-5'>
+                    <div className='grid grid-flow-row gap-y-2'>
+                      <p className='text-sm font-serif uppercase'>
+                        Company details
+                      </p>
+                      <h2 className='text-3xl font-bold'>会社概要</h2>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Content>
+
+          <Content bottomPadding>
+            <div className='col-span-2 md:col-span-4 lg:col-span-12'>
+              <table className='w-full border-t'>
+                <tbody>
+                  {companyDetailList.map(({ key, value }, index) => (
+                    <tr className='border-b' key={index}>
+                      <th className='bg-background-light text-left py-4 px-6'>
+                        {key}
+                      </th>
+                      <td className='px-6'>{value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Content>
+        </section>
       </main>
     </Layout>
   )

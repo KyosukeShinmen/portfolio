@@ -1,3 +1,7 @@
+import { IconProp } from '@fortawesome/fontawesome-svg-core'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import Button from 'components/form/button'
+import { Link } from 'gatsby'
 import React from 'react'
 
 interface Props {
@@ -5,6 +9,11 @@ interface Props {
   title: string
   subtitle: string
   description?: string
+  flowLine?: {
+    link: string
+    text: string
+    icon: IconProp
+  }
 }
 
 const KeyVisual: React.FC<Props> = ({
@@ -12,6 +21,7 @@ const KeyVisual: React.FC<Props> = ({
   title,
   subtitle,
   description,
+  flowLine,
 }) => {
   return (
     <section className='relative bg-background-dark text-white'>
@@ -38,6 +48,16 @@ const KeyVisual: React.FC<Props> = ({
                       <p className='max-w-3xl mx-auto'>{description}</p>
                     </div>
                   </div>
+                  {flowLine && (
+                    <div className='flex justify-center'>
+                      <Button>
+                        <Link to={flowLine.link}>
+                          <span className='mr-2'>{flowLine.text}</span>
+                          <FontAwesomeIcon icon={flowLine.icon} />
+                        </Link>
+                      </Button>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
