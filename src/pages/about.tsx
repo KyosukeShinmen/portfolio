@@ -36,9 +36,13 @@ const AboutPage: React.FC<PageProps> = () => {
         <section>
           <KeyVisual title='会社概要' subtitle='About us'>
             <StaticImage
-              className='absolute top-50 left-50 max-h-full opacity-100'
               src='../images/company.jpg'
               alt='key visual'
+              style={{
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+              }}
             />
           </KeyVisual>
         </section>

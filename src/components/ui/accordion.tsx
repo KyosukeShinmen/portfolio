@@ -11,10 +11,6 @@ interface Props {
 const Accordion: React.FC<Props> = ({ label, children }) => {
   const [isOpen, setOpen] = useState<Boolean>(false)
 
-  const parentVariant = tv({
-    base: 'grid grid-flow-row border-b border-border py-4 overflow-hidden',
-  })
-
   const variant = tv({
     base: 'w-full overflow-hidden pr-12',
     variants: {

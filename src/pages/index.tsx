@@ -32,9 +32,13 @@ const IndexPage: React.FC<PageProps> = () => {
             }}
           >
             <StaticImage
-              className='absolute top-50 left-50 max-h-full opacity-100'
               src='../images/kv.jpg'
               alt='key visual'
+              style={{
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+              }}
             />
           </KeyVisual>
         </section>
