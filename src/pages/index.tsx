@@ -246,7 +246,7 @@ const IndexPage: React.FC<PageProps> = () => {
         </section>
 
         <section>
-          <Content dark>
+          <Content background='dark'>
             <div className='col-span-12'>
               <div className='grid grid-flow-row gap-y-8 justify-items-center text-center'>
                 <div className='grid grid-flow-row gap-y-5'>
@@ -266,7 +266,7 @@ const IndexPage: React.FC<PageProps> = () => {
             </div>
           </Content>
 
-          <Content dark bottomPadding>
+          <Content bottomPadding background='dark'>
             <div className='col-span-2 lg:col-span-4'>
               <div className='relative grid max-w-2xl grid-flow-row content-start gap-y-8'>
                 <StaticImage

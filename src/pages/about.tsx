@@ -149,7 +149,7 @@ const AboutPage: React.FC<PageProps> = () => {
         </section>
 
         <section>
-          <Faq headline='よくある質問' faqList={faqList} />
+          <Faq headline='よくある質問' faqList={faqList} background='light' />
         </section>
       </main>
     </Layout>

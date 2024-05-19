@@ -9,12 +9,16 @@ type faq = {
 interface Props {
   headline: string
   faqList: Array<faq>
-  dark?: boolean
+  background?: 'dark' | 'light' | 'default'
 }
 
-const Faq: React.FC<Props> = ({ headline, faqList, dark = false }) => {
+const Faq: React.FC<Props> = ({
+  headline,
+  faqList,
+  background = 'default',
+}) => {
   return (
-    <Content bottomPadding dark={dark}>
+    <Content bottomPadding background={background}>
       <div className='col-span-2 md:col-span-4 lg:col-span-6'>
         <div className='grid grid-flow-row gap-y-8'>
           <div className='grid grid-flow-row gap-y-5'>

@@ -1,6 +1,7 @@
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import Content from 'components/common/content'
+import Faq from 'components/common/faq'
 import KeyVisual from 'components/common/keyVisual'
 import SEO from 'components/common/seo'
 import Button from 'components/form/button'
@@ -20,8 +21,20 @@ const breadcrumbs = [
 ]
 
 const faqList = [
-  { question: 'Do you have a pen?', answer: 'Yes, I do.' },
-  { question: 'What is the weather now?', answer: 'It is rainy' },
+  {
+    question: 'サーバー利用料金は月額でいくら必要ですか？',
+    answer:
+      '必要な機能やサーバーの性能によって変動しますが、ミニマムで月額3.5ドル〜運用することが可能です。',
+  },
+  {
+    question: 'テンプレートの修正にはパソコンが必要ですか？',
+    answer: '必要ありません。ご要望に応じた修正はすべて私たちが行います。',
+  },
+  {
+    question: '導入完了後に機能追加をは可能ですか？',
+    answer:
+      '可能です。ただし機能追加時には作業が発生するため、追加料金をお支払いいただく必要はございます。',
+  },
 ]
 
 const ServicePage: React.FC<PageProps> = () => {
@@ -161,7 +174,8 @@ const ServicePage: React.FC<PageProps> = () => {
 
                   <div className='grid gap-y-3'>
                     <p className='max-w-3xl text-sm'>
-                      あなたのビジネスに必要な機能を必要なときに開発するので、他サービスに見られるような月額料金は一切発生しません。
+                      サーバー利用料以外のランニングコストは一切発生しません。
+                      あなたのビジネスに必要な機能を必要なときに開発するので、他のHP制作サービスに見られるような月額料金は一切発生しません。
                     </p>
                   </div>
                 </div>
@@ -189,6 +203,63 @@ const ServicePage: React.FC<PageProps> = () => {
             </div>
           </Content>
         </section>
+
+        <section>
+          <Content background='light'>
+            <div className='col-span-12'>
+              <div className='grid grid-flow-row gap-y-8 justify-items-center text-center'>
+                <div className='grid grid-flow-row gap-y-5'>
+                  <div className='grid grid-flow-row gap-y-2'>
+                    <p className='font-serif text-gray-400 uppercase'>
+                      Quick start
+                    </p>
+                    <h2 className='text-4xl text-bold mb-4'>導入の流れ</h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Content>
+
+          <Content bottomPadding background='light'>
+            <div className='col-span-2 pt-10 md:col-span-4 lg:col-span-4 lg:border-t lg:border-color-border lg:pt-12'>
+              <div className='grid grid-flow-row gap-y-2'>
+                <h3 className='text-2xl font-bold'>1.テンプレート選択</h3>
+              </div>
+            </div>
+
+            <div className='col-span-2 md:col-span-4 lg:col-span-8 lg:border-t lg:border-color-border lg:pt-12'>
+              <div className='grid gap-y-3 text-color-default-text text-post-paragraph'>
+                <div className='max-w-3xl'>
+                  <p>
+                    あなたのビジネスに最適なテンプレートを選択してください。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Content>
+
+          <Content bottomPadding background='light'>
+            <div className='col-span-2 pt-10 md:col-span-4 lg:col-span-4 lg:border-t lg:border-color-border lg:pt-12'>
+              <div className='grid grid-flow-row gap-y-2'>
+                <h3 className='text-2xl font-bold'>2.ご要望のヒアリング</h3>
+              </div>
+            </div>
+
+            <div className='col-span-2 md:col-span-4 lg:col-span-8 lg:border-t lg:border-color-border lg:pt-12'>
+              <div className='grid gap-y-3 text-color-default-text text-post-paragraph'>
+                <div className='max-w-3xl'>
+                  <p>
+                    ページの背景やカラーリング、ページの内容などヒアリングを行い、カスタマイズしていきます
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Content>
+        </section>
+
+        <section>
+          <Faq headline='よくあるご質問' faqList={faqList} />
+        </section>
       </main>
     </Layout>
   )
@@ -201,7 +272,7 @@ export const Head: HeadFC = () => {
   structuredData.push(createFaqStructureData(faqList))
   return (
     <SEO
-      title='Service'
+      title='サービス内容'
       description='サービス内容に関するページです。'
       breadcrumbs={breadcrumbs}
       structuredData={structuredData}
