@@ -1,16 +1,23 @@
 import Content from 'components/common/content'
+import Faq from 'components/common/faq'
 import KeyVisual from 'components/common/keyVisual'
 import SEO from 'components/common/seo'
-import Button from 'components/form/button'
 import Layout from 'components/layout'
 import { HeadFC, Link, PageProps } from 'gatsby'
 import { StaticImage } from 'gatsby-plugin-image'
 import * as React from 'react'
+import { createFaqStructureData } from 'utils'
 
 const breadcrumbs = [
   { label: 'Home', url: '/' },
   { label: 'About us', url: '/about/' },
 ]
+
+const faqList = [
+  { question: 'Do you have a pen?', answer: 'Yes, I do.' },
+  { question: 'What is the weather now?', answer: 'It is rainy' },
+]
+
 const AboutPage: React.FC<PageProps> = () => {
   const companyDetailList = [
     { key: '商号', value: 'Test株式会社' },
@@ -136,6 +143,10 @@ const AboutPage: React.FC<PageProps> = () => {
             </div>
           </Content>
         </section>
+
+        <section>
+          <Faq headline='よくある質問' faqList={faqList} />
+        </section>
       </main>
     </Layout>
   )
@@ -144,12 +155,14 @@ const AboutPage: React.FC<PageProps> = () => {
 export default AboutPage
 
 export const Head: HeadFC = () => {
+  const structuredData = []
+  structuredData.push(createFaqStructureData(faqList))
   return (
     <SEO
       title='About us'
       description='このページは、会社概要です。'
       breadcrumbs={breadcrumbs}
-      structuredData={[]}
+      structuredData={structuredData}
     />
   )
 }
