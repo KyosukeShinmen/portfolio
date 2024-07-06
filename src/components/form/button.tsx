@@ -4,12 +4,14 @@ import { tv } from 'tailwind-variants'
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: 'small' | 'medium' | 'large'
   visual?: 'primary' | 'secondary' | 'alert'
+  type?: 'submit' | 'button'
 }
 
 const Button: React.FC<Props> = ({
   children,
   size = 'medium',
   visual = 'primary',
+  type = 'button',
   disabled = false,
 }) => {
   const variant = tv({
@@ -32,7 +34,7 @@ const Button: React.FC<Props> = ({
     },
   })
   return (
-    <button className={variant({ size, visual, disabled })} type='button'>
+    <button className={variant({ size, visual, disabled })} type={type}>
       {children}
     </button>
   )

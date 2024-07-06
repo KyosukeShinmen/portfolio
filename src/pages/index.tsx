@@ -1,15 +1,15 @@
 import * as React from 'react'
 import { Link, type HeadFC, type PageProps } from 'gatsby'
 import Layout from 'components/layout'
-import SEO from 'components/common/seo'
+import SEO from 'components/common/Seo'
 import { StaticImage } from 'gatsby-plugin-image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
-import Button from 'components/form/button'
+import Button from 'components/form/Button'
 
-import IconSaveMoney from 'components/icon/saveMoney'
-import KeyVisual from 'components/common/keyVisual'
-import Content from 'components/common/content'
+import IconSaveMoney from 'components/icon/SaveMoney'
+import KeyVisual from 'components/common/KeyVisual'
+import Content from 'components/common/Content'
 
 /**
  * Page Config
@@ -267,7 +267,7 @@ const IndexPage: React.FC<PageProps> = () => {
           </Content>
 
           <Content bottomPadding background='dark'>
-            <div className='col-span-2 lg:col-span-4'>
+            <div className='col-span-2 mb-8 lg:col-span-4'>
               <div className='relative grid max-w-2xl grid-flow-row content-start gap-y-8'>
                 <StaticImage
                   src='../images/dummy.png'
@@ -292,7 +292,7 @@ const IndexPage: React.FC<PageProps> = () => {
                 </div>
               </div>
             </div>
-            <div className='col-span-2 lg:col-span-4'>
+            <div className='col-span-2 mb-8 lg:col-span-4'>
               <div className='relative grid max-w-2xl grid-flow-row content-start gap-y-8'>
                 <StaticImage
                   src='../images/dummy.png'

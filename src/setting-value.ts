@@ -9,7 +9,7 @@ export const menuList = [
     label: "Our Service"
   },
   {
-    url: "/blog",
-    label: "Blog"
+    url: "/contact",
+    label: "Contact Us"
   },
 ]

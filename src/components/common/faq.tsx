@@ -1,6 +1,6 @@
 import React from 'react'
-import Content from './content'
-import Accordion from 'components/ui/accordion'
+import Content from './Content'
+import Accordion from 'components/ui/Accordion'
 
 type faq = {
   question: string

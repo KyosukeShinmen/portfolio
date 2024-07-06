@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Link, HeadFC, PageProps } from 'gatsby'
-import SEO from 'components/common/seo'
-import Button from 'components/form/button'
+import SEO from 'components/common/Seo'
+import Button from 'components/form/Button'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faHouse } from '@fortawesome/free-solid-svg-icons'
 

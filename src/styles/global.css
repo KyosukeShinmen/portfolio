@@ -16,3 +16,11 @@ svg {
   left: 50%;
   transform: translate(-50%, -50%);
 }
+
+.required {
+  position: relative;
+}
+.required::after {
+  content: '*';
+  color: red;
+}

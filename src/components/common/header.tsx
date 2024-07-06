@@ -27,7 +27,7 @@ const Header: React.FC = () => {
     <header className='sticky top-0 z-50 flex flex-none flex-wrap items-center justify-between bg-white px-3 py-3 shadow-md shadow-slate-900/5 transition duration-500 border-b sm:px-3 lg:px-4 dark:shadow-none dark:bg-transparent'>
       {/* logo */}
       <section className='mr-6'>
-        <div className='w-10'>
+        <div className='w-16'>
           <StaticImage src='../../images/icon.png' alt='logo' />
         </div>
       </section>
@@ -49,7 +49,7 @@ const Header: React.FC = () => {
         <div className='w-full'>
           {/* nav header */}
           <div className='px-8 py-6 flex justify-between border-b border-gray-300'>
-            <div className='w-10'>
+            <div className='w-16'>
               <Link to='/'>
                 <StaticImage
                   src='../../images/icon.png'
