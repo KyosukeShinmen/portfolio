@@ -1,49 +1,66 @@
-<p align="center">
-  <a href="https://www.gatsbyjs.com/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts">
-    <img alt="Gatsby" src="https://www.gatsbyjs.com/Gatsby-Monogram.svg" width="60" />
-  </a>
-</p>
-<h1 align="center">
-  Gatsby Minimal TypeScript Starter
-</h1>
+# Kyosuke Shimmen ポートフォリオ
 
-## 🚀 Quick start
+Webアプリケーションエンジニア 新免杏輔のポートフォリオサイトです。Gatsby 5 + TypeScript + Tailwind CSS で作り、GitHub Pages で公開しています。
 
-1.  **Create a Gatsby site.**
+## 開発
 
-    Use the Gatsby CLI to create a new site, specifying the minimal TypeScript starter.
+```sh
+npm ci
+npm run develop   # http://localhost:8000
+npm run typecheck
+npm run build
+```
 
-    ```shell
-    # create a new Gatsby site using the minimal TypeScript starter
-    npm init gatsby -- -ts
-    ```
+## 実績(Works)・ブログを追加する
 
-2.  **Start developing.**
+Markdown ファイルを置いて `main` に push すると、自動でページが増えて公開されます。ファイル名がそのまま URL になります(例: `content/blog/my-post.md` → `/blog/my-post/`)。
 
-    Navigate into your new site’s directory and start it up.
+### ブログ: `content/blog/<slug>.md`
 
-    ```shell
-    cd my-gatsby-site/
-    npm run develop
-    ```
+```md
+---
+title: 記事タイトル
+date: 2026-12-09
+summary: 一覧に出る要約(省略すると本文の冒頭)
+tags: [開発, SEO]
+draft: true   # true の間は公開されません
+---
 
-3.  **Open the code and start customizing!**
+本文を Markdown で書きます。
+```
 
-    Your site is now running at http://localhost:8000!
+### 実績: `content/works/<slug>.md`
 
-    Edit `src/pages/index.tsx` to see your site update in real-time!
+```md
+---
+title: プロジェクト名
+summary: 一覧と詳細ページの冒頭に出る要約
+period: 2026.04 – 現在
+role: 役割
+team: 10名
+category: biz        # biz(業務システム) / toc / seo  ※絞り込みタブに使います
+categoryLabel: 業務システム / 金融
+stack: [TypeScript, Vue.js, Java]
+featured: true       # トップページに出す
+order: 1             # 並び順(小さいほど上)
+---
 
-4.  **Learn more**
+## 概要
+## 課題
+## 担当したこと
+## 成果
+```
 
-    - [Documentation](https://www.gatsbyjs.com/docs/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-    - [Tutorials](https://www.gatsbyjs.com/docs/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-    - [Guides](https://www.gatsbyjs.com/docs/how-to/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-    - [API Reference](https://www.gatsbyjs.com/docs/api-reference/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-    - [Plugin Library](https://www.gatsbyjs.com/plugins?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
-    - [Cheat Sheet](https://www.gatsbyjs.com/docs/cheat-sheet/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter-ts)
+## プロフィールの文言
 
-## 🚀 Quick start (Netlify)
+`src/data/profile.ts` にまとめています。稼働状況や働き方など、`null` の項目はサイトに表示されません。
 
-Deploy this starter with one click on [Netlify](https://app.netlify.com/signup):
+## 公開の設定(GitHub Pages)
 
-[<img src="https://www.netlify.com/img/deploy/button.svg" alt="Deploy to Netlify" />](https://app.netlify.com/start/deploy?repository=https://github.com/gatsbyjs/gatsby-starter-minimal-ts)
+`.github/workflows/deploy.yml` が `main` への push でビルドし、GitHub Pages に公開します。プルリクエストではビルドの確認だけ行います。
+
+1. リポジトリの Settings > Pages で、Source を「GitHub Actions」にする
+2. Settings > Pages の Custom domain に公開するドメインを入れ、DNS に CNAME レコードを追加する
+3. Settings > Secrets and variables > Actions > Variables に次を設定する
+   - `SITE_URL`: 公開URL(例: `https://portfolio.kyo-apps.com`)
+   - `GATSBY_FORMSPREE_ID`: お問い合わせフォームの送信先(Formspree のフォームID)

@@ -1,50 +1,55 @@
-import type { GatsbyConfig } from "gatsby";
+import type { GatsbyConfig } from 'gatsby'
+import path from 'path'
 
-const path = require('path')
+// 公開URL。GitHub の Variables(SITE_URL)で上書きできます。
+const siteUrl = process.env.SITE_URL || 'https://portfolio.kyo-apps.com'
 
 const config: GatsbyConfig = {
   siteMetadata: {
-    title: `Kyosuke Shimmen`,
-    siteUrl: `https://www.kshimmen.tokyo`,
-    description: `This is My Home Page`,
+    title: 'Kyosuke Shimmen',
+    titleTemplate: '%s | Kyosuke Shimmen',
+    description:
+      'Webアプリケーションエンジニア 新免杏輔(Kyosuke Shimmen)のポートフォリオ。業務システムからtoCサービス、SEOまで、フロントエンド・バックエンドを横断した実績を紹介しています。',
+    siteUrl,
   },
-  // More easily incorporate content into your pages through automatic TypeScript type generation and better GraphQL IntelliSense.
-  // If you use VSCode you can also use the GraphQL plugin
-  // Learn more at: https://gatsby.dev/graphql-typegen
   graphqlTypegen: true,
-  plugins: ["gatsby-plugin-postcss", {
-    resolve: "gatsby-plugin-google-gtag",
-    options: {
-      "trackingIds": ['UA-115038792-2']
-    }
-  }, "gatsby-plugin-image", "gatsby-plugin-sitemap", {
-    resolve: 'gatsby-plugin-manifest',
-    options: {
-      "icon": "src/images/icon.png",
-    }
-  }, "gatsby-plugin-sharp", "gatsby-transformer-sharp", {
-    resolve: 'gatsby-source-filesystem',
-    options: {
-      "name": "images",
-      "path": "./src/images/"
+  trailingSlash: 'always',
+  plugins: [
+    'gatsby-plugin-postcss',
+    'gatsby-plugin-image',
+    'gatsby-plugin-sitemap',
+    {
+      resolve: 'gatsby-plugin-manifest',
+      options: {
+        name: 'Kyosuke Shimmen',
+        short_name: 'K.Shimmen',
+        start_url: '/',
+        background_color: '#0a0f14',
+        theme_color: '#0a0f14',
+        display: 'minimal-ui',
+        icon: 'src/images/icon.png',
+      },
     },
-    __key: "images"
-  },
-  {
-    resolve: 'gatsby-plugin-root-import',
-    options: {
-      resolveModules: [path.join(__dirname, "src")]
-    }
-  },
-  {
-    resolve: "gatsby-plugin-react-svg",
-    options: {
-      rule: {
-        include: /src/
-      }
-    }
-  }
-  ]
-};
+    'gatsby-plugin-sharp',
+    'gatsby-transformer-sharp',
+    {
+      resolve: 'gatsby-source-filesystem',
+      options: { name: 'images', path: './src/images/' },
+    },
+    {
+      resolve: 'gatsby-source-filesystem',
+      options: { name: 'works', path: './content/works/' },
+    },
+    {
+      resolve: 'gatsby-source-filesystem',
+      options: { name: 'blog', path: './content/blog/' },
+    },
+    'gatsby-transformer-remark',
+    {
+      resolve: 'gatsby-plugin-root-import',
+      options: { resolveModules: [path.join(__dirname, 'src')] },
+    },
+  ],
+}
 
-export default config;
+export default config
