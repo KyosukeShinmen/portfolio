@@ -1,65 +1,19 @@
-import * as React from 'react'
-import { Link, HeadFC, PageProps } from 'gatsby'
-import SEO from 'components/common/Seo'
-import Button from 'components/form/Button'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faHouse } from '@fortawesome/free-solid-svg-icons'
+import React from 'react'
+import { Link, type HeadFC } from 'gatsby'
+import Layout from 'components/Layout'
+import Seo from 'components/Seo'
 
-const breadcrumbs = [
-  { label: 'Home', url: '/' },
-  { label: 'Not Found', url: '/404/' },
-]
-
-const pageStyles = {
-  color: '#232129',
-  padding: '96px',
-  fontFamily: '-apple-system, Roboto, sans-serif, serif',
-}
-const headingStyles = {
-  marginTop: 0,
-  marginBottom: 64,
-  maxWidth: 320,
-}
-
-const paragraphStyles = {
-  marginBottom: 48,
-}
-const codeStyles = {
-  color: '#8A6534',
-  padding: 4,
-  backgroundColor: '#FFF4DB',
-  fontSize: '1.25rem',
-  borderRadius: 4,
-}
-
-const NotFoundPage: React.FC<PageProps> = () => {
-  return (
-    <main style={pageStyles}>
-      <h1 style={headingStyles}>Page not found</h1>
-      <p style={paragraphStyles}>
-        申し訳ありません。お探しのページが見つかりませんでした。
-        <br />
-        <br />
-        <Button visual='alert' size='large'>
-          <Link to='/'>
-            <FontAwesomeIcon icon={faHouse} />
-            <span className='ml-2'>TOPページへ戻る</span>
-          </Link>
-        </Button>
-      </p>
-    </main>
-  )
-}
+const NotFoundPage: React.FC = () => (
+  <Layout>
+    <div className='mx-auto flex max-w-layout flex-col items-start gap-5 px-6 py-32 md:px-8'>
+      <p className='m-0 font-mono text-sm text-accent'>404 Not Found</p>
+      <h1 className='m-0 text-3xl font-bold'>ページが見つかりませんでした</h1>
+      <p className='m-0 text-muted'>URLが変わったか、ページが削除された可能性があります。</p>
+      <Link to='/' className='py-3 font-mono text-sm text-accent'>← トップへ戻る</Link>
+    </div>
+  </Layout>
+)
 
 export default NotFoundPage
 
-export const Head: HeadFC = () => {
-  return (
-    <SEO
-      title='404 Not Found'
-      description='お探しのページが見つかりませんでした。'
-      breadcrumbs={breadcrumbs}
-      structuredData={[]}
-    />
-  )
-}
+export const Head: HeadFC = () => <Seo title='ページが見つかりません' path='/404/' />

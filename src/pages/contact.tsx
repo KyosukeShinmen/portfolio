@@ -1,185 +1,127 @@
-import Content from 'components/common/Content'
-import KeyVisual from 'components/common/KeyVisual'
-import SEO from 'components/common/Seo'
-import Button from 'components/form/Button'
-import InputText from 'components/form/InputText'
-import Layout from 'components/layout'
-import { HeadFC, PageProps } from 'gatsby'
-import { StaticImage } from 'gatsby-plugin-image'
-import React from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
-import { z } from 'zod'
+import React, { useState } from 'react'
+import { type HeadFC } from 'gatsby'
+import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import TextBox from 'components/form/TextBox'
+import { z } from 'zod'
+import Layout from 'components/Layout'
+import Seo from 'components/Seo'
+import { profile } from 'data/profile'
 
-type ContactFormItem = {
-  firstName: string
-  lastName: string
-  email: string
-  content: string
-}
+// フォームの送信先(Formspree)。GitHub の Variables に GATSBY_FORMSPREE_ID を設定すると有効になります。
+const formId = process.env.GATSBY_FORMSPREE_ID
 
-const breadcrumbs = [
-  { label: 'Home', url: '/' },
-  { label: 'Contact us', url: '/contact/' },
-]
+const schema = z.object({
+  name: z.string().min(1, 'お名前を入力してください'),
+  company: z.string().optional(),
+  email: z.string().min(1, 'メールアドレスを入力してください').email('メールアドレスの形式が正しくありません'),
+  kind: z.string().min(1),
+  message: z.string().min(1, 'ご相談内容を入力してください'),
+})
+type FormValues = z.infer<typeof schema>
 
-const Contact: React.FC<PageProps> = () => {
-  /**
-   * form validator
-   */
-  const formSchema = z.object({
-    firstName: z.string().min(1, {
-      message: '必須',
-    }),
-    lastName: z.string().min(1, {
-      message: '必須',
-    }),
-    email: z
-      .string({
-        required_error: 'メールアドレスは必須です',
-      })
-      .email({
-        message: '正しいメールアドレスを入力してください',
-      })
-      .min(1, {
-        message: '必須',
-      }),
-    content: z.string(),
+const field = 'min-h-[48px] w-full rounded-md border border-line bg-bg px-3.5 text-[15px] text-fg focus:border-accent focus:outline-none'
+
+const Required = () => <span className='ml-1.5 text-xs text-accent'>必須</span>
+const ErrorText: React.FC<{ msg?: string }> = ({ msg }) => (msg ? <span role='alert' className='text-[13px] text-red-500'>{msg}</span> : null)
+
+const ContactPage: React.FC = () => {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: { kind: '開発のご依頼' },
   })
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<ContactFormItem>({
-    resolver: zodResolver(formSchema),
-  })
-
-  const onSubmit: SubmitHandler<ContactFormItem> = (data) => {
-    const result = formSchema.safeParse(data)
-    if (result.success) {
-      // API呼び出し処理の追記
+  const onSubmit = async (values: FormValues) => {
+    if (!formId) return
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formspree.io/f/${formId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(values),
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      setStatus('done')
+      reset()
+    } catch {
+      setStatus('error')
     }
   }
 
   return (
-    <Layout breadcrumbs={breadcrumbs}>
-      <main className='text-gray-600 text-opacity-85 pb-8'>
-        <section>
-          <KeyVisual title='お問合せ' subtitle='contact'>
-            <StaticImage
-              src='../images/contact.jpg'
-              alt='key visual'
-              style={{
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
-              }}
-            />
-          </KeyVisual>
-        </section>
-
-        <section>
-          <Content>
-            <div className='col-span-full'>
-              <div className='grid grid-flow-row gap-y-8'>
-                <div className='grid grid-flow-row gap-y-5'>
-                  <div className='grid grid-flow-row gap-y-2'>
-                    <p className='text-sm font-serif uppercase'>Contact Us</p>
-                    <h2 className='text-3xl font-bold'>お問合せ</h2>
-                  </div>
-                  <div className='grid grid-flow-row gap-y-3'>
-                    <p>
-                      以下のフォームを入力してください。確認次第ご連絡させていただきます。
-                    </p>
-                  </div>
-                </div>
-              </div>
+    <Layout active='contact'>
+      <div className='mx-auto flex max-w-layout flex-wrap gap-14 px-6 pb-24 pt-16 md:px-8'>
+        <section className='flex min-w-0 flex-[1_1_320px] flex-col gap-5'>
+          <p className='m-0 font-mono text-sm text-accent'>$ contact --new-project</p>
+          <h1 className='m-0 text-[36px] font-bold leading-snug'>お仕事のご相談</h1>
+          <p className='m-0 text-[15px] leading-loose text-muted'>
+            開発のご依頼、お見積もり、まだ固まっていない段階のご相談まで、お気軽にどうぞ。企業さま・エージェントさまからのご連絡を歓迎しています。
+          </p>
+          {profile.availability && (
+            <div className='flex flex-col gap-3 rounded-xl border border-line bg-panel p-6 text-sm'>
+              <span className='font-mono text-muted'>info</span>
+              <span>稼働状況:{profile.availability}</span>
             </div>
-          </Content>
-
-          <Content>
-            <form
-              className='col-span-2 md:col-span-4 lg:col-span-8'
-              onSubmit={handleSubmit(onSubmit)}
-            >
-              <div className='grid grid-cols-2 gap-2'>
-                <dl>
-                  <dt className='required'>氏</dt>
-                  <dd>
-                    <InputText
-                      hasError={!!errors.lastName}
-                      errorMessage={errors.lastName?.message}
-                      placeholder='田中'
-                      {...register('lastName', {
-                        required: true,
-                      })}
-                    />
-                  </dd>
-                </dl>
-                <dl>
-                  <dt className='required'>名</dt>
-                  <dd>
-                    <InputText
-                      hasError={!!errors.firstName}
-                      errorMessage={errors.firstName?.message}
-                      placeholder='太郎'
-                      {...register('firstName', {
-                        required: true,
-                      })}
-                    />
-                  </dd>
-                </dl>
-              </div>
-              <div className='grid'>
-                <dl>
-                  <dt className='required'>メールアドレス</dt>
-                  <dd>
-                    <InputText
-                      hasError={!!errors.email}
-                      errorMessage={errors.email?.message}
-                      placeholder='xxxx@email.com'
-                      {...register('email', {
-                        required: true,
-                      })}
-                    />
-                  </dd>
-                </dl>
-              </div>
-              <div className='grid'>
-                <dl>
-                  <dt>お問合せ内容</dt>
-                  <dd>
-                    <TextBox
-                      hasError={!!errors.content}
-                      errorMessage={errors.content?.message}
-                      placeholder='ご意見・ご質問など'
-                      aria-rowcount={5}
-                      {...register('content', {
-                        required: true,
-                      })}
-                    />
-                  </dd>
-                </dl>
-              </div>
-              <Button type='submit'>送信</Button>
-            </form>
-          </Content>
+          )}
         </section>
-      </main>
+
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          className='flex min-w-0 flex-[999_1_520px] flex-col gap-5 rounded-xl border border-line bg-panel p-6 md:p-9'
+        >
+          {!formId && (
+            <p className='m-0 rounded-md border border-line bg-bg p-4 text-sm text-muted'>
+              お問い合わせフォームは現在準備中です。
+            </p>
+          )}
+          <div className='grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5'>
+            <label className='flex flex-col gap-2 text-sm font-medium'>
+              <span>お名前<Required /></span>
+              <input type='text' autoComplete='name' className={field} aria-invalid={!!errors.name} {...register('name')} />
+              <ErrorText msg={errors.name?.message} />
+            </label>
+            <label className='flex flex-col gap-2 text-sm font-medium'>
+              <span>会社名</span>
+              <input type='text' autoComplete='organization' className={field} {...register('company')} />
+            </label>
+          </div>
+          <label className='flex flex-col gap-2 text-sm font-medium'>
+            <span>メールアドレス<Required /></span>
+            <input type='email' autoComplete='email' className={field} aria-invalid={!!errors.email} {...register('email')} />
+            <ErrorText msg={errors.email?.message} />
+          </label>
+          <label className='flex flex-col gap-2 text-sm font-medium'>
+            <span>ご相談の種類<Required /></span>
+            <select className={field} {...register('kind')}>
+              <option>開発のご依頼</option>
+              <option>設計・技術的なご相談</option>
+              <option>SEO・Webマーケティング</option>
+              <option>その他</option>
+            </select>
+          </label>
+          <label className='flex flex-col gap-2 text-sm font-medium'>
+            <span>ご相談内容<Required /></span>
+            <textarea rows={7} className={`${field} resize-y py-3 leading-relaxed`} aria-invalid={!!errors.message} {...register('message')} />
+            <ErrorText msg={errors.message?.message} />
+          </label>
+          <button
+            type='submit'
+            disabled={!formId || status === 'sending'}
+            className='min-h-[52px] self-start rounded-md bg-accent px-8 text-[15px] font-bold text-on-accent disabled:cursor-not-allowed disabled:opacity-50'
+          >
+            {status === 'sending' ? '送信中…' : '送信する'}
+          </button>
+          <div aria-live='polite' className='text-sm'>
+            {status === 'done' && <p className='m-0 text-accent'>送信しました。内容を確認のうえ、ご連絡いたします。</p>}
+            {status === 'error' && <p className='m-0 text-red-500'>送信できませんでした。時間をおいて、もう一度お試しください。</p>}
+          </div>
+        </form>
+      </div>
     </Layout>
   )
 }
 
-export default Contact
+export default ContactPage
 
-export const Head: HeadFC = () => {
-  return (
-    <SEO
-      title='お問合せ'
-      description='ご意見・ご要望についてはこのページからお願いします。'
-      breadcrumbs={breadcrumbs}
-    />
-  )
-}
+export const Head: HeadFC = () => <Seo title='Contact' path='/contact/' description='お仕事のご依頼・ご相談はこちらから。' />
