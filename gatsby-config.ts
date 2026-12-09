@@ -2,7 +2,7 @@ import type { GatsbyConfig } from 'gatsby'
 import path from 'path'
 
 // 公開URL。GitHub の Variables(SITE_URL)で上書きできます。
-const siteUrl = process.env.SITE_URL || 'https://portfolio.kyo-apps.com'
+const siteUrl = process.env.SITE_URL || 'https://kyo-apps.com'
 
 const config: GatsbyConfig = {
   siteMetadata: {

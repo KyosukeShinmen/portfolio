@@ -60,7 +60,7 @@ order: 1             # 並び順(小さいほど上)
 `.github/workflows/deploy.yml` が `main` への push でビルドし、GitHub Pages に公開します。プルリクエストではビルドの確認だけ行います。
 
 1. リポジトリの Settings > Pages で、Source を「GitHub Actions」にする
-2. Settings > Pages の Custom domain に公開するドメインを入れ、DNS に CNAME レコードを追加する
+2. Settings > Pages の Custom domain に `kyo-apps.com` を入れ、DNS に GitHub Pages 向けの A / AAAA レコードと www の CNAME を追加する
 3. Settings > Secrets and variables > Actions > Variables に次を設定する
-   - `SITE_URL`: 公開URL(例: `https://portfolio.kyo-apps.com`)
+   - `SITE_URL`: 公開URL(例: `https://kyo-apps.com`)
    - `GATSBY_FORMSPREE_ID`: お問い合わせフォームの送信先(Formspree のフォームID)
