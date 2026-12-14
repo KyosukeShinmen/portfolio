@@ -44,7 +44,8 @@
   },
   "overrides": {
     "@lezer/lr": "1.4.13",
-    "msgpackr": "1.12.1"
+    "msgpackr": "1.12.1",
+    "ordered-binary": "1.6.3"
   },
   "allowScripts": {
     "sharp@0.32.6": true,
