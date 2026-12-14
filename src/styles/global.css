@@ -34,15 +34,6 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
-/* キービジュアル(画像が用意できるまでの仮の背景) */
-.kv-pattern {
-  background-color: var(--c-panel);
-  background-image:
-    linear-gradient(var(--c-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--c-line) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
 /* ===== Markdown 本文(Work 詳細・Blog 記事) ===== */
 .md {
   font-size: 16px;
