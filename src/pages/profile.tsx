@@ -20,8 +20,8 @@ const ProfilePage: React.FC = () => {
             formats={['auto', 'webp', 'avif']}
             quality={80}
             placeholder='blurred'
-            className='w-[200px] flex-none overflow-hidden rounded-xl border border-line bg-panel2'
-            imgClassName='rounded-xl'
+            className='w-[200px] flex-none overflow-hidden rounded-full border border-line bg-panel2'
+            imgClassName='rounded-full'
           />
           <div className='flex min-w-0 flex-[999_1_480px] flex-col gap-4'>
             <p className='m-0 font-mono text-sm text-accent'>// profile</p>
