@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link, type HeadFC } from 'gatsby'
+import { StaticImage } from 'gatsby-plugin-image'
 import Layout from 'components/Layout'
 import Seo from 'components/Seo'
 import { MdTitle, Chip } from 'components/Heading'
@@ -11,9 +12,17 @@ const ProfilePage: React.FC = () => {
     <Layout active='profile'>
       <div className='mx-auto flex max-w-layout flex-col gap-[72px] px-6 pb-24 pt-16 md:px-8'>
         <section className='flex flex-wrap items-start gap-12'>
-          <div className='flex aspect-square w-[200px] flex-none items-center justify-center rounded-xl border border-line bg-panel2 font-mono text-5xl font-bold text-accent' aria-hidden='true'>
-            KS
-          </div>
+          <StaticImage
+            src='../images/avatar.jpg'
+            alt={`${profile.nameJa}のイラスト`}
+            width={200}
+            height={200}
+            formats={['auto', 'webp', 'avif']}
+            quality={80}
+            placeholder='blurred'
+            className='w-[200px] flex-none overflow-hidden rounded-xl border border-line bg-panel2'
+            imgClassName='rounded-xl'
+          />
           <div className='flex min-w-0 flex-[999_1_480px] flex-col gap-4'>
             <p className='m-0 font-mono text-sm text-accent'>// profile</p>
             <h1 className='m-0 text-[36px] font-bold md:text-[40px]'>

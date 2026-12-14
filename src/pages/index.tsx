@@ -1,5 +1,6 @@
 import React from 'react'
 import { graphql, Link, type HeadFC, type PageProps } from 'gatsby'
+import { StaticImage } from 'gatsby-plugin-image'
 import Layout from 'components/Layout'
 import Seo from 'components/Seo'
 import { SectionTitle, Chip } from 'components/Heading'
@@ -19,16 +20,38 @@ const IndexPage: React.FC<PageProps<Data>> = ({ data }) => {
     <Layout>
       {/* キービジュアル + プロフィール */}
       <section className='mx-auto max-w-layout px-4 pt-6 md:px-8'>
-        <div className='kv-pattern relative h-[220px] overflow-hidden rounded-xl border border-line md:h-[340px]' aria-hidden='true'>
-          <div className='absolute bottom-6 right-6 font-mono text-xs text-muted md:bottom-8 md:right-8 md:text-sm'>
-            <span className='text-accent'>$</span> build --products web
+        <div className='relative h-[220px] overflow-hidden rounded-xl border border-line bg-[#0b1a2c] md:h-[340px]' aria-hidden='true'>
+          <StaticImage
+            src='../images/kv.jpg'
+            alt=''
+            layout='fullWidth'
+            breakpoints={[640, 960, 1280, 1920, 2560]}
+            formats={['auto', 'webp', 'avif']}
+            quality={80}
+            placeholder='none'
+            loading='eager'
+            className='!absolute inset-0 h-full w-full'
+            objectFit='cover'
+            objectPosition='65% 50%'
+          />
+          <div className='absolute bottom-6 right-6 font-mono text-xs text-slate-300 md:bottom-8 md:right-8 md:text-sm'>
+            <span className='text-sky-400'>$</span> build --products web
           </div>
         </div>
         <div className='relative z-10 -mt-16 flex flex-wrap items-end justify-between gap-6 px-4 md:px-6'>
           <div className='flex flex-wrap items-end gap-6'>
-            <div className='flex h-[136px] w-[136px] items-center justify-center rounded-full border-4 border-bg bg-panel2 font-mono text-3xl font-bold text-accent' aria-hidden='true'>
-              KS
-            </div>
+            <StaticImage
+              src='../images/avatar.jpg'
+              alt={`${profile.nameJa}のイラスト`}
+              width={136}
+              height={136}
+              formats={['auto', 'webp', 'avif']}
+              quality={80}
+              placeholder='blurred'
+              loading='eager'
+              className='h-[136px] w-[136px] flex-none overflow-hidden rounded-full border-4 border-bg bg-panel2'
+              imgClassName='rounded-full'
+            />
             <div className='flex flex-col gap-1.5 pb-1.5'>
               <p className='m-0 font-mono text-[13px] text-accent'>Web Application Engineer</p>
               <h1 className='m-0 text-[32px] font-bold leading-tight md:text-[36px]'>
