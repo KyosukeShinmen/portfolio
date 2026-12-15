@@ -28,7 +28,7 @@ const ContactPage: React.FC = () => {
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { kind: '開発のご依頼' },
+    defaultValues: { kind: 'Webサイト・システムの新しい開発' },
   })
 
   const onSubmit = async (values: FormValues) => {
@@ -55,7 +55,10 @@ const ContactPage: React.FC = () => {
           <p className='m-0 font-mono text-sm text-accent'>$ contact --new-project</p>
           <h1 className='m-0 text-[36px] font-bold leading-snug'>お仕事のご相談</h1>
           <p className='m-0 text-[15px] leading-loose text-muted'>
-            開発のご依頼、お見積もり、まだ固まっていない段階のご相談まで、お気軽にどうぞ。企業さま・エージェントさまからのご連絡を歓迎しています。
+            「こんなものを作りたい」「いまのシステムで困っている」といった、まだ形になっていない段階のご相談から歓迎しています。小規模なプロジェクトやスポット対応のご依頼も、お気軽にどうぞ。
+          </p>
+          <p className='m-0 text-[15px] leading-loose text-muted'>
+            いただいた内容を読んだうえで、私からご連絡します。進め方や期間は、お話をうかがいながら一緒に決めていきます。
           </p>
           {profile.availability && (
             <div className='flex flex-col gap-3 rounded-xl border border-line bg-panel p-6 text-sm'>
@@ -82,7 +85,7 @@ const ContactPage: React.FC = () => {
               <ErrorText msg={errors.name?.message} />
             </label>
             <label className='flex flex-col gap-2 text-sm font-medium'>
-              <span>会社名</span>
+              <span>会社名<span className='ml-1.5 text-xs font-normal text-muted'>個人の方は空欄で大丈夫です</span></span>
               <input type='text' autoComplete='organization' className={field} {...register('company')} />
             </label>
           </div>
@@ -94,14 +97,15 @@ const ContactPage: React.FC = () => {
           <label className='flex flex-col gap-2 text-sm font-medium'>
             <span>ご相談の種類<Required /></span>
             <select className={field} {...register('kind')}>
-              <option>開発のご依頼</option>
-              <option>設計・技術的なご相談</option>
-              <option>SEO・Webマーケティング</option>
-              <option>その他</option>
+              <option>Webサイト・システムの新しい開発</option>
+              <option>いまあるシステムの改修・不具合のご相談</option>
+              <option>検索からの集客(SEO)・記事づくり</option>
+              <option>その他・まだ決まっていない</option>
             </select>
           </label>
           <label className='flex flex-col gap-2 text-sm font-medium'>
             <span>ご相談内容<Required /></span>
+            <span className='text-[13px] font-normal text-muted'>いま困っていること、やりたいこと、ご希望の時期などを、わかる範囲で書いてください。</span>
             <textarea rows={7} className={`${field} resize-y py-3 leading-relaxed`} aria-invalid={!!errors.message} {...register('message')} />
             <ErrorText msg={errors.message?.message} />
           </label>
