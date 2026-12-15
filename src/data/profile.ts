@@ -11,7 +11,7 @@ export const profile = {
   links: [{ label: 'GitHub', url: 'https://github.com/KyosukeShinmen' }],
 
   // トップページのプロフィール文
-  bio: '社内の業務を支えるシステムから、一般の方が使うWebサービス、検索から人を集めるSEOまで。「何を作ればいいか」を一緒に整理するところから、設計・開発・公開後の運用まで、まとめてお任せいただけるWebアプリケーションエンジニアです。金融や中古車販売の業務システム、大手ECモールや物件検索サイトなど、さまざまな規模の開発に携わってきました。',
+  bio: '社内の業務を支えるシステムから、一般の方が使うWebサービス、検索から人を集めるSEOまで。「何を作ればいいか」を一緒に整理するところから、設計・開発・公開後の運用まで、まとめてお任せいただけるWebアプリケーションエンジニアです。金融や中古車販売の業務システム、大手ECモールや物件検索サイトなど、さまざまな規模の開発に携わってきました。AIを活用したチーム開発を効率化や、品質強化にも取り組んでいます。',
 
   // Profile ページの自己紹介(段落ごと)
   intro: [
@@ -52,18 +52,18 @@ export const profile = {
 
   // 経歴(新しい順)。slug は content/works/ のファイル名
   career: [
-    { period: '2026.04 – 現在', title: '金融機関の文書管理システムを、クラウドのWebアプリへ作り直す', role: 'アプリチーム サブリーダー', slug: 'finance-document-cloud-migration' },
+    { period: '2026.04 – 現在', title: '金融機関の文書管理システムを、クラウドのWebアプリへ作り直す', role: 'アプリチーム アーキテクト', slug: 'finance-document-cloud-migration' },
     { period: '2025.09 – 2026.02', title: '申込みシステムの新規開発', role: '設計リード', slug: 'application-system' },
     { period: '2023.06 – 2025.08', title: '中古車販売会社の基幹システムの保守と、周辺システムの開発', role: 'リードエンジニア', slug: 'used-car-core-system' },
     { period: '2023.06 – 2025.08', title: '大手ECモールの中心となる仕組みの開発', role: 'サブリーダー', slug: 'ec-mall-core' },
-    { period: 'それ以前', title: '物件・中古車検索サイト、人材マッチングサイト、自社メディア、勤怠管理システムなど', role: 'フロントエンド / リードエンジニア / PMO', slug: null },
+    { period: 'それ以前', title: '物件・中古車検索サイト、人材マッチングサイト、自社メディア、勤怠管理システムなど', role: 'フロントエンド / バックエンド / PMO', slug: null },
   ],
 
   // 働き方。null の項目は非表示
   workStyle: [
     { label: '拠点', value: '東京都' as string | null },
-    { label: '稼働', value: null as string | null },
-    { label: '働き方', value: null as string | null },
-    { label: '契約形態', value: null as string | null },
+    { label: '稼働', value: 'リモート・出社' as string | null },
+    { label: '働き方', value: 'フルリモート・ハイブリッド' as string | null },
+    { label: '契約形態', value: 'フリーランス' as string | null },
   ],
 }
