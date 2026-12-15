@@ -14,7 +14,7 @@ const WorksPage: React.FC<PageProps<Data>> = ({ data }) => {
       <div className='mx-auto flex max-w-layout flex-col gap-8 px-6 pb-24 pt-16 md:px-8'>
         <div className='flex flex-col gap-3'>
           <SectionTitle as='h1'>works</SectionTitle>
-          <p className='m-0 text-[15px] text-muted'>これまでに携わった主なプロジェクトです。各ページで、課題・担当したこと・成果をまとめています。</p>
+          <p className='m-0 text-[15px] text-muted'>これまでに携わった主な開発です。それぞれ、どんな困りごとがあり、私が何をして、どうなったかをまとめています。</p>
         </div>
         <WorkFilter works={works}>
           {(items) => (
