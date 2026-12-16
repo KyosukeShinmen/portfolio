@@ -94,3 +94,10 @@ html {
 .md th { background: var(--c-panel); font-weight: 500; }
 .md img { border-radius: 8px; }
 .md hr { border-color: var(--c-line); }
+/* 記事内の画像(gatsby-remark-images) */
+.md .gatsby-resp-image-wrapper {
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: 0.75rem;
+}
+.md img { max-width: 100%; height: auto; }
