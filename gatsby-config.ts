@@ -44,7 +44,31 @@ const config: GatsbyConfig = {
       resolve: 'gatsby-source-filesystem',
       options: { name: 'blog', path: './content/blog/' },
     },
-    'gatsby-transformer-remark',
+    {
+      // Work/Blog 記事の画像。Obsidian の Vault 直下 assets/ と同じ構成
+      resolve: 'gatsby-source-filesystem',
+      options: { name: 'assets', path: './content/assets/' },
+    },
+    {
+      resolve: 'gatsby-transformer-remark',
+      options: {
+        plugins: [
+          'gatsby-remark-decode-image-urls',
+          {
+            resolve: 'gatsby-remark-images',
+            options: {
+              maxWidth: 960,
+              linkImagesToOriginal: false,
+              backgroundColor: 'transparent',
+              withWebp: true,
+              withAvif: true,
+            },
+          },
+          // GIF・SVG など gatsby-remark-images が扱わないファイルはそのままコピーする
+          'gatsby-remark-copy-linked-files',
+        ],
+      },
+    },
     {
       resolve: 'gatsby-plugin-root-import',
       options: { resolveModules: [path.join(__dirname, 'src')] },

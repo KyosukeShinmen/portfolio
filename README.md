@@ -51,6 +51,18 @@ order: 1             # 並び順(小さいほど上)
 ## 成果
 ```
 
+### 記事内の画像: `content/assets/`
+
+画像は `content/assets/` に置き、記事から相対パスで参照します(Obsidian の Vault 直下 `assets/` と同じ構成)。
+
+```md
+![画面のスクリーンショット](../assets/ec-mall-top.png)
+```
+
+- PNG・JPEG はビルド時にサイズ違いと WebP / AVIF が作られ、遅延読み込みされます(`gatsby-remark-images`)
+- GIF・SVG などはそのままコピーされます(`gatsby-remark-copy-linked-files`)
+- ファイル名にスペースがあっても(`Pasted%20image%20….png`)表示できます(`plugins/gatsby-remark-decode-image-urls`)
+
 ## プロフィールの文言
 
 `src/data/profile.ts` にまとめています。稼働状況や働き方など、`null` の項目はサイトに表示されません。
