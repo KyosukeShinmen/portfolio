@@ -4,6 +4,10 @@ import path from 'path'
 // 公開URL。GitHub の Variables(SITE_URL)で上書きできます。
 const siteUrl = process.env.SITE_URL || 'https://kyo-apps.com'
 
+// Google Analytics 4 の測定ID(G-XXXXXXXXXX)。GitHub の Variables(GATSBY_GA_MEASUREMENT_ID)で設定します。
+// 未設定のときは計測タグを出しません。
+const gaMeasurementId = process.env.GATSBY_GA_MEASUREMENT_ID
+
 const config: GatsbyConfig = {
   siteMetadata: {
     title: 'Kyosuke Shimmen',
@@ -18,6 +22,17 @@ const config: GatsbyConfig = {
     'gatsby-plugin-postcss',
     'gatsby-plugin-image',
     'gatsby-plugin-sitemap',
+    ...(gaMeasurementId
+      ? [
+          {
+            resolve: 'gatsby-plugin-google-gtag',
+            options: {
+              trackingIds: [gaMeasurementId],
+              pluginConfig: { head: true, respectDNT: true },
+            },
+          },
+        ]
+      : []),
     {
       resolve: 'gatsby-plugin-manifest',
       options: {
