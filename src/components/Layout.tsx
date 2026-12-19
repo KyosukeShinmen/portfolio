@@ -1,4 +1,5 @@
 import React, { ReactNode } from 'react'
+import { Link } from 'gatsby'
 import Header, { NavKey } from 'components/Header'
 
 const Layout: React.FC<{ children: ReactNode; active?: NavKey }> = ({ children, active = '' }) => (
@@ -9,7 +10,10 @@ const Layout: React.FC<{ children: ReactNode; active?: NavKey }> = ({ children, 
     <Header active={active} />
     <main id='main'>{children}</main>
     <footer className='border-t border-line'>
-      <div className='mx-auto max-w-layout px-6 py-7 font-mono text-xs text-muted md:px-8'>© {new Date().getFullYear()} Kyosuke Shimmen</div>
+      <div className='mx-auto flex max-w-layout flex-wrap items-center justify-between gap-3 px-6 py-7 font-mono text-xs text-muted md:px-8'>
+        <span>© {new Date().getFullYear()} Kyosuke Shimmen</span>
+        <Link to='/privacy/' className='underline-offset-4 hover:text-fg hover:underline'>プライバシーポリシー</Link>
+      </div>
     </footer>
   </div>
 )
